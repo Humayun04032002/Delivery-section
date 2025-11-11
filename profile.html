@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Partner Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // Tailwind Configuration (Matching the wireframe's custom colors and font)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FF6B35', // Orange/Primary accent
+                        secondary: '#004E89',
+                        success: '#10B981', // Green for online status
+                        warning: '#F59E0B', // Amber for break mode
+                        dark: '#1F2937', // Dark text color
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Hide scrollbar for cleaner mobile simulation */
+        ::-webkit-scrollbar { display: none; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="font-sans bg-gray-50 antialiased">
+
+    <header id="header" class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div class="px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <button id="back-btn" class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center transition duration-150 active:scale-95">
+                        <i class="fa-solid fa-arrow-left text-gray-600"></i>
+                    </button>
+                    <div>
+                        <h1 class="font-bold text-dark text-lg">My Profile</h1>
+                        <p class="text-xs text-gray-500">Personal & Account Settings</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div id="status-badge" class="flex items-center space-x-2 bg-green-50 px-3 py-1 rounded-full">
+                        <div id="status-dot" class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                        <span id="status-text" class="text-xs font-medium text-success">Online</span>
+                    </div>
+                    <button id="edit-btn" class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center transition duration-150 active:scale-95">
+                        <i class="fa-solid fa-pen text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="profile-main" class="pb-20">
+        
+        <section id="profile-header" class="px-4 pt-6 pb-4">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 text-center">
+                <div class="relative inline-block mb-4">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="Profile" class="w-24 h-24 rounded-full mx-auto border-4 border-white shadow-lg object-cover">
+                    <button class="absolute bottom-0 right-0 w-8 h-8 bg-primary hover:bg-primary/90 transition duration-150 rounded-full flex items-center justify-center text-white shadow-lg">
+                        <i class="fa-solid fa-camera text-sm"></i>
+                    </button>
+                </div>
+                <h2 class="font-bold text-dark text-xl mb-1">Ahmed Rahman</h2>
+                <p class="text-gray-500 text-sm mb-2">Delivery Partner</p>
+                <div class="flex items-center justify-center space-x-4 text-sm">
+                    <div class="flex items-center space-x-1 text-warning">
+                        <i class="fa-solid fa-star"></i>
+                        <span class="font-medium">4.8</span>
+                    </div>
+                    <div class="w-1 h-1 bg-gray-300 rounded-full"></div>
+                    <span class="text-gray-500">245 Deliveries</span>
+                    <div class="w-1 h-1 bg-gray-300 rounded-full"></div>
+                    <span class="text-gray-500">2 Years</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="personal-info" class="px-4 mb-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="font-bold text-dark text-lg flex items-center">
+                        <i class="fa-solid fa-user text-primary mr-3"></i>
+                        Personal Information
+                    </h3>
+                </div>
+                <div class="p-4 space-y-4 divide-y divide-gray-100">
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Full Name</p>
+                            <p class="font-medium text-dark">Ahmed Rahman</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Phone Number</p>
+                            <p class="font-medium text-dark">+880 1712-345678</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Email Address</p>
+                            <p class="font-medium text-dark">ahmed.rahman@email.com</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Date of Birth</p>
+                            <p class="font-medium text-dark">15 March 1995</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Address</p>
+                            <p class="font-medium text-dark">123 Main Street, Dhaka</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bank-details" class="px-4 mb-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="font-bold text-dark text-lg flex items-center">
+                        <i class="fa-solid fa-credit-card text-primary mr-3"></i>
+                        Bank Details
+                    </h3>
+                </div>
+                <div class="p-4 space-y-4 divide-y divide-gray-100">
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Bank Name</p>
+                            <p class="font-medium text-dark">Dutch Bangla Bank</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Account Number</p>
+                            <p class="font-medium text-dark">****-****-1234</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Account Holder</p>
+                            <p class="font-medium text-dark">Ahmed Rahman</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Mobile Banking</p>
+                            <p class="font-medium text-dark">bKash - 01712345678</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="availability" class="px-4 mb-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="font-bold text-dark text-lg flex items-center">
+                        <i class="fa-solid fa-clock text-primary mr-3"></i>
+                        Availability Settings
+                    </h3>
+                </div>
+                <div class="p-4 space-y-4 divide-y divide-gray-100">
+                    <div class="flex items-center justify-between pt-0">
+                        <div>
+                            <p class="font-medium text-dark">Currently Online</p>
+                            <p class="text-sm text-gray-500">Available for deliveries</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="online-toggle" checked class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Working Hours</p>
+                            <p class="font-medium text-dark">9:00 AM - 10:00 PM</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Working Days</p>
+                            <p class="font-medium text-dark">Monday - Sunday</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4">
+                        <div>
+                            <p class="font-medium text-dark">Break Mode</p>
+                            <p class="text-sm text-gray-500">Take a break from deliveries</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="break-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-warning"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vehicle-info" class="px-4 mb-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="font-bold text-dark text-lg flex items-center">
+                        <i class="fa-solid fa-motorcycle text-primary mr-3"></i>
+                        Vehicle Information
+                    </h3>
+                </div>
+                <div class="p-4 space-y-4 divide-y divide-gray-100">
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">Vehicle Type</p>
+                            <p class="font-medium text-dark">Motorcycle</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">License Plate</p>
+                            <p class="font-medium text-dark">DHK-GA-12-3456</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div>
+                            <p class="text-sm text-gray-500">License Number</p>
+                            <p class="font-medium text-dark">DL-****-****-789</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="px-4 mb-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="font-bold text-dark text-lg flex items-center">
+                        <i class="fa-solid fa-cog text-primary mr-3"></i>
+                        Settings
+                    </h3>
+                </div>
+                <div class="p-4 space-y-4 divide-y divide-gray-100">
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-bell text-gray-500 w-5 text-center"></i>
+                            <div>
+                                <p class="font-medium text-dark">Notifications</p>
+                                <p class="text-sm text-gray-500">Push notifications</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-shield-halved text-gray-500 w-5 text-center"></i>
+                            <div>
+                                <p class="font-medium text-dark">Privacy</p>
+                                <p class="text-sm text-gray-500">Data & privacy settings</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 cursor-pointer hover:bg-gray-50 -mx-4 px-4 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-headset text-gray-500 w-5 text-center"></i>
+                            <div>
+                                <p class="font-medium text-dark">Support</p>
+                                <p class="text-sm text-gray-500">Help & contact</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                    <div id="logout-item" class="flex items-center justify-between pt-4 cursor-pointer hover:bg-red-50 -mx-4 px-4 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-sign-out-alt text-red-500 w-5 text-center"></i>
+                            <div>
+                                <p class="font-medium text-red-500">Logout</p>
+                                <p class="text-sm text-gray-500">Sign out of account</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3">
+    <div class="grid grid-cols-4 gap-1">
+        <button 
+    onclick="window.location.href='index.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 bg-primary/10 text-primary rounded-xl">
+    <i class="fa-solid fa-home text-lg"></i>
+    <span class="text-xs font-medium">Dashboard</span>
+  </button>
+
+  <!-- Map -->
+  <button 
+    onclick="window.location.href='map.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-map text-lg"></i>
+    <span class="text-xs">Map</span>
+  </button>
+
+  <!-- Earnings -->
+  <button 
+    onclick="window.location.href='history.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-chart-line text-lg"></i>
+    <span class="text-xs">Earnings</span>
+  </button>
+
+  <!-- Profile -->
+  <button 
+    onclick="window.location.href='profile.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-user text-lg"></i>
+    <span class="text-xs">Profile</span>
+  </button>
+    </div>
+</nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const backBtn = document.getElementById('back-btn');
+            const editBtn = document.getElementById('edit-btn');
+            const onlineToggle = document.getElementById('online-toggle');
+            const breakToggle = document.getElementById('break-toggle');
+            
+            const statusBadge = document.getElementById('status-badge');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+
+            // --- Header Buttons ---
+            backBtn.addEventListener('click', function() {
+                console.log('Action: Navigate back');
+                alert('Navigating back to the previous screen.');
+                // In a real app, you would use: window.history.back();
+            });
+
+            editBtn.addEventListener('click', function() {
+                console.log('Action: Edit profile');
+                alert('Opening the full Edit Profile form.');
+            });
+
+            // --- Availability Toggles ---
+            onlineToggle.addEventListener('change', function() {
+                const isOnline = this.checked;
+                const status = isOnline ? 'Online' : 'Offline';
+                
+                // Update header status badge appearance
+                statusText.textContent = status;
+                
+                if (isOnline) {
+                    statusBadge.className = 'flex items-center space-x-2 bg-green-50 px-3 py-1 rounded-full';
+                    statusDot.className = 'w-2 h-2 bg-success rounded-full animate-pulse';
+                } else {
+                    statusBadge.className = 'flex items-center space-x-2 bg-red-50 px-3 py-1 rounded-full';
+                    statusDot.className = 'w-2 h-2 bg-red-500 rounded-full';
+                }
+                
+                console.log('Status changed to:', status);
+                alert(`You are now set to ${status}.`);
+            });
+
+            breakToggle.addEventListener('change', function() {
+                const isBreak = this.checked;
+                const breakMode = isBreak ? 'On Break' : 'Available';
+                
+                console.log('Break mode:', breakMode);
+                
+                if (isBreak) {
+                    alert('Break mode activated. You will temporarily not receive new delivery requests.');
+                } else {
+                    alert('Break mode deactivated. You are now available for delivery requests.');
+                }
+            });
+            
+            // --- Editable Info Sections (Personal, Bank, Vehicle) ---
+            const editableSections = [
+                document.getElementById('personal-info'),
+                document.getElementById('bank-details'),
+                document.getElementById('vehicle-info')
+            ];
+            
+            editableSections.forEach(section => {
+                const items = section.querySelectorAll('.flex.items-center.justify-between');
+                items.forEach(item => {
+                    // Filter out the main header/title row if it's unintentionally selected
+                    if (!item.closest('.p-4.border-b.border-gray-100')) {
+                        item.addEventListener('click', function() {
+                            // Extract the field name (e.g., "Full Name", "Bank Name")
+                            const field = this.querySelector('.text-gray-500').textContent;
+                            console.log('Action: Editing', field);
+                            alert(`Opening edit screen for: ${field}`);
+                        });
+                    }
+                });
+            });
+
+            // --- Settings Section Clicks (Navigation) ---
+            const settingsItems = document.querySelectorAll('#settings > div > div > div:not(#logout-item)');
+            settingsItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const title = this.querySelector('.font-medium').textContent;
+                    console.log('Action: Opening', title);
+                    alert(`Navigating to the ${title} settings page.`);
+                });
+            });
+
+            // --- Logout Click ---
+            document.getElementById('logout-item').addEventListener('click', function() {
+                if (confirm('Are you sure you want to log out?')) {
+                    console.log('Action: User logged out');
+                    alert('Logout successful. Redirecting to the login page.');
+                }
+            });
+            
+            // --- Bottom Nav Click (Simulated Navigation) ---
+             const bottomNavButtons = document.querySelectorAll('#bottom-nav button');
+             bottomNavButtons.forEach(button => {
+                 button.addEventListener('click', function() {
+                     const navItem = this.querySelector('span').textContent;
+                     if (navItem !== 'Profile') {
+                         console.log('Action: Navigating to', navItem);
+                         alert(`Navigating to the ${navItem} screen.`);
+                     }
+                 });
+             });
+        });
+    </script>
+</body>
+</html>

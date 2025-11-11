@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#004E89',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        dark: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>::-webkit-scrollbar { display: none;}</style>
+</head>
+<body class="font-sans bg-gray-50">
+
+<header id="header" class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-[1001]">
+    <div class="px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button id="back-btn" class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-arrow-left text-gray-600"></i>
+                </button>
+                <div>
+                    <h1 class="font-bold text-dark text-lg">Map View</h1>
+                    <p class="text-xs text-gray-500">Live Navigation</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 bg-green-50 px-3 py-1 rounded-full">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-xs font-medium text-success">Online</span>
+                </div>
+                <button id="location-btn" class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-location-crosshairs text-white"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="map-main" class="relative">
+    
+    <div id="map-container" class="h-[calc(100vh-140px)] relative">
+        <div id="map" class="w-full h-full"></div>
+        
+        <div id="map-controls" class="absolute top-4 right-4 space-y-2 z-[1000]">
+            <button id="zoom-in" class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center border">
+                <i class="fa-solid fa-plus text-gray-600"></i>
+            </button>
+            <button id="zoom-out" class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center border">
+                <i class="fa-solid fa-minus text-gray-600"></i>
+            </button>
+            <button id="center-location" class="w-12 h-12 bg-white rounded-xl shadow-lg flex items-center justify-center border">
+                <i class="fa-solid fa-location-arrow text-gray-600"></i>
+            </button>
+        </div>
+
+        <div id="route-info" class="absolute top-4 left-4 bg-white rounded-2xl shadow-lg p-4 max-w-[280px] z-[1000]">
+            <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-route text-white text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-dark">Active Route</h3>
+                    <p class="text-xs text-gray-500">Order #ORD-2024-001</p>
+                </div>
+            </div>
+            
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Distance</span>
+                    <span class="text-sm font-semibold text-dark">1.2 km</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">ETA</span>
+                    <span class="text-sm font-semibold text-dark">8 min</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-600">Next Turn</span>
+                    <span class="text-sm font-semibold text-dark">Right 200m</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="order-summary" class="absolute bottom-4 left-4 right-4 bg-white rounded-2xl shadow-lg p-4 z-[1000]">
+            <div class="flex items-start space-x-3">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-store text-secondary"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <h4 class="font-bold text-dark">McDonald's Downtown</h4>
+                        <span class="bg-warning/10 text-warning px-2 py-1 rounded-lg text-xs font-medium">Pickup</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">123 Main Street</p>
+                    <div class="flex items-center space-x-4">
+                        <button id="call-store" class="flex items-center space-x-2 text-secondary">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                            <span class="text-sm font-medium">Call</span>
+                        </button>
+                        <button id="navigate-store" class="flex items-center space-x-2 text-primary">
+                            <i class="fa-solid fa-directions text-sm"></i>
+                            <span class="text-sm font-medium">Navigate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3">
+    <div class="grid grid-cols-4 gap-1">
+        <button 
+    onclick="window.location.href='index.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 bg-primary/10 text-primary rounded-xl">
+    <i class="fa-solid fa-home text-lg"></i>
+    <span class="text-xs font-medium">Dashboard</span>
+  </button>
+
+  <!-- Map -->
+  <button 
+    onclick="window.location.href='map.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-map text-lg"></i>
+    <span class="text-xs">Map</span>
+  </button>
+
+  <!-- Earnings -->
+  <button 
+    onclick="window.location.href='history.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-chart-line text-lg"></i>
+    <span class="text-xs">Earnings</span>
+  </button>
+
+  <!-- Profile -->
+  <button 
+    onclick="window.location.href='profile.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-user text-lg"></i>
+    <span class="text-xs">Profile</span>
+  </button>
+    </div>
+</nav>
+
+<script>
+let map;
+let deliveryManMarker;
+let pickupMarker;
+let dropoffMarker;
+let routePolyline;
+
+const deliveryManLocation = [40.7128, -74.0060];
+const pickupLocation = [40.7138, -74.0070];
+const dropoffLocation = [40.7118, -74.0050];
+
+function initMap() {
+    map = L.map('map').setView(deliveryManLocation, 15);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    const deliveryManIcon = L.divIcon({
+        html: '<div class="w-8 h-8 bg-primary rounded-full border-4 border-white shadow-lg flex items-center justify-center"><i class="fa-solid fa-motorcycle text-white text-xs"></i></div>',
+        className: 'custom-div-icon',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+    });
+
+    const pickupIcon = L.divIcon({
+        html: '<div class="w-8 h-8 bg-warning rounded-full border-4 border-white shadow-lg flex items-center justify-center"><i class="fa-solid fa-store text-white text-xs"></i></div>',
+        className: 'custom-div-icon',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+    });
+
+    const dropoffIcon = L.divIcon({
+        html: '<div class="w-8 h-8 bg-success rounded-full border-4 border-white shadow-lg flex items-center justify-center"><i class="fa-solid fa-user text-white text-xs"></i></div>',
+        className: 'custom-div-icon',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+    });
+
+    deliveryManMarker = L.marker(deliveryManLocation, { icon: deliveryManIcon }).addTo(map)
+        .bindPopup('<div class="text-center p-2"><strong>Your Location</strong><br><small>Delivery Driver</small></div>');
+
+    pickupMarker = L.marker(pickupLocation, { icon: pickupIcon }).addTo(map)
+        .bindPopup('<div class="text-center p-2"><strong>McDonald\'s Downtown</strong><br><small>Pickup Location</small></div>');
+
+    dropoffMarker = L.marker(dropoffLocation, { icon: dropoffIcon }).addTo(map)
+        .bindPopup('<div class="text-center p-2"><strong>John Doe</strong><br><small>456 Oak Avenue, Apt 2B</small></div>');
+
+    const routeCoordinates = [
+        deliveryManLocation,
+        [40.7133, -74.0065],
+        pickupLocation,
+        [40.7128, -74.0060],
+        [40.7123, -74.0055],
+        dropoffLocation
+    ];
+
+    routePolyline = L.polyline(routeCoordinates, {
+        color: '#FF6B35',
+        weight: 4,
+        opacity: 0.8,
+        dashArray: '10, 10'
+    }).addTo(map);
+
+    map.fitBounds(L.featureGroup([deliveryManMarker, pickupMarker, dropoffMarker]).getBounds(), {
+        padding: [50, 50]
+    });
+}
+
+function updateDeliveryManLocation() {
+    const newLat = deliveryManLocation[0] + (Math.random() - 0.5) * 0.001;
+    const newLng = deliveryManLocation[1] + (Math.random() - 0.5) * 0.001;
+    
+    deliveryManLocation[0] = newLat;
+    deliveryManLocation[1] = newLng;
+    
+    deliveryManMarker.setLatLng([newLat, newLng]);
+    
+    console.log('GPS location updated:', newLat, newLng);
+}
+
+document.getElementById('zoom-in').addEventListener('click', () => {
+    map.zoomIn();
+});
+
+document.getElementById('zoom-out').addEventListener('click', () => {
+    map.zoomOut();
+});
+
+document.getElementById('center-location').addEventListener('click', () => {
+    map.setView(deliveryManLocation, 16);
+});
+
+document.getElementById('location-btn').addEventListener('click', () => {
+    map.setView(deliveryManLocation, 16);
+});
+
+document.getElementById('call-store').addEventListener('click', () => {
+    console.log('Calling store...');
+    alert('Calling McDonald\'s Downtown...');
+});
+
+document.getElementById('navigate-store').addEventListener('click', () => {
+    console.log('Starting navigation...');
+    const routeBounds = routePolyline.getBounds();
+    map.fitBounds(routeBounds, { padding: [20, 20] });
+});
+
+document.getElementById('back-btn').addEventListener('click', () => {
+    console.log('Navigate back to dashboard');
+    window.history.back();
+});
+
+window.addEventListener('load', function() {
+    initMap();
+    
+    setInterval(updateDeliveryManLocation, 5000);
+    
+    setTimeout(() => {
+        document.getElementById('order-summary').innerHTML = `
+            <div class="flex items-start space-x-3">
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-user text-success"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-1">
+                        <h4 class="font-bold text-dark">John Doe</h4>
+                        <span class="bg-success/10 text-success px-2 py-1 rounded-lg text-xs font-medium">Delivery</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-2">456 Oak Avenue, Apt 2B</p>
+                    <div class="flex items-center space-x-4">
+                        <button id="call-customer" class="flex items-center space-x-2 text-secondary">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                            <span class="text-sm font-medium">Call</span>
+                        </button>
+                        <button id="navigate-customer" class="flex items-center space-x-2 text-primary">
+                            <i class="fa-solid fa-directions text-sm"></i>
+                            <span class="text-sm font-medium">Navigate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('route-info').querySelector('p').textContent = 'Order #ORD-2024-001 - Delivery';
+    }, 10000);
+});
+</script>
+
+
+  <script>
+    (function() {
+      function blockEvent(e) {
+        if (!e) return false;
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        return false;
+      }
+
+      // Block all anchor navigations (including http(s), mailto, tel, hash, fragments)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        return blockEvent(e);
+      }, true);
+
+      // Block form submissions
+      document.addEventListener('submit', function(e) {
+        return blockEvent(e);
+      }, true);
+
+      // Neutralize programmatic navigation attempts
+      try { window.open = function() { return null }; } catch (_) {}
+      try {
+        var noop = function(){};
+        history.pushState = noop;
+        history.replaceState = noop;
+      } catch (_) {}
+      try {
+        if (window.location) {
+          window.location.assign = function(){};
+          window.location.replace = function(){};
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

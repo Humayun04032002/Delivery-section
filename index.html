@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#004E89',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        dark: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>::-webkit-scrollbar { display: none;}</style>
+</head>
+<body class="font-sans bg-gray-50">
+
+<header id="header" class="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+    <div class="px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-truck-fast text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-dark text-lg">Dashboard</h1>
+                    <p class="text-xs text-gray-500">Delivery Portal</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 bg-green-50 px-3 py-1 rounded-full">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-xs font-medium text-success">Online</span>
+                </div>
+                <button class="w-10 h-10 bg-gray-100 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-user text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="delivery-dashboard-main" class="pb-20">
+    
+    <section id="stats-section" class="px-4 py-6 bg-white">
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 bg-secondary rounded-xl mx-auto mb-2 flex items-center justify-center">
+                    <i class="fa-solid fa-clock text-white"></i>
+                </div>
+                <p class="text-2xl font-bold text-dark">5</p>
+                <p class="text-xs text-gray-600">Pending</p>
+            </div>
+            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 bg-success rounded-xl mx-auto mb-2 flex items-center justify-center">
+                    <i class="fa-solid fa-truck text-white"></i>
+                </div>
+                <p class="text-2xl font-bold text-dark">12</p>
+                <p class="text-xs text-gray-600">Delivered</p>
+            </div>
+            <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-4 text-center">
+                <div class="w-12 h-12 bg-primary rounded-xl mx-auto mb-2 flex items-center justify-center">
+                    <i class="fa-solid fa-dollar-sign text-white"></i>
+                </div>
+                <p class="text-2xl font-bold text-dark">$240</p>
+                <p class="text-xs text-gray-600">Earnings</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="orders-section" class="px-4 py-6">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-dark">Assigned Orders</h2>
+            <button class="text-primary text-sm font-medium flex items-center space-x-1">
+                <i class="fa-solid fa-refresh text-xs"></i>
+                <span>Refresh</span>
+            </button>
+        </div>
+
+        <div id="orders-list" class="space-y-4">
+            
+            <div id="order-card-1" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-dark text-lg">#ORD-2024-001</h3>
+                        <p class="text-sm text-gray-500">15 minutes ago</p>
+                    </div>
+                    <span class="bg-warning/10 text-warning px-3 py-1 rounded-full text-xs font-medium">Pending</span>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-store text-secondary text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">McDonald's Downtown</p>
+                            <p class="text-sm text-gray-500">123 Main Street</p>
+                        </div>
+                        <span class="text-xs text-gray-400">0.5 km</span>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-user text-success text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">John Doe</p>
+                            <p class="text-sm text-gray-500">456 Oak Avenue, Apt 2B</p>
+                        </div>
+                        <span class="text-xs text-gray-400">1.2 km</span>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-3">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fa-solid fa-shopping-bag text-gray-600 text-sm"></i>
+                            <span class="font-medium text-dark text-sm">Order Items</span>
+                        </div>
+                        <p class="text-sm text-gray-600">2x Big Mac, 1x Large Fries, 2x Coke</p>
+                        <p class="text-sm font-semibold text-dark mt-1">Total: $18.50</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-primary text-white font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 hover:bg-orange-600 transition-colors">
+                        <i class="fa-solid fa-hand text-sm"></i>
+                        <span>Pick Up</span>
+                    </button>
+                    <button class="bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed">
+                        <i class="fa-solid fa-check text-sm"></i>
+                        <span>Delivered</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="order-card-2" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-dark text-lg">#ORD-2024-002</h3>
+                        <p class="text-sm text-gray-500">25 minutes ago</p>
+                    </div>
+                    <span class="bg-blue-100 text-secondary px-3 py-1 rounded-full text-xs font-medium">Picked Up</span>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-store text-secondary text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">Pizza Palace</p>
+                            <p class="text-sm text-gray-500">789 Broadway</p>
+                        </div>
+                        <span class="text-xs text-gray-400">0.8 km</span>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-user text-success text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">Sarah Wilson</p>
+                            <p class="text-sm text-gray-500">321 Pine Street, Unit 5A</p>
+                        </div>
+                        <span class="text-xs text-gray-400">2.1 km</span>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-3">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fa-solid fa-shopping-bag text-gray-600 text-sm"></i>
+                            <span class="font-medium text-dark text-sm">Order Items</span>
+                        </div>
+                        <p class="text-sm text-gray-600">1x Large Pepperoni Pizza, 1x Garlic Bread</p>
+                        <p class="text-sm font-semibold text-dark mt-1">Total: $24.99</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed">
+                        <i class="fa-solid fa-hand text-sm"></i>
+                        <span>Picked Up</span>
+                    </button>
+                    <button 
+  onclick="window.location.href='proof.html'" 
+  class="bg-success text-white font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 hover:bg-green-600 transition-colors">
+  <i class="fa-solid fa-check text-sm"></i>
+  <span>Mark Delivered</span>
+</button>
+
+                </div>
+            </div>
+
+            <div id="order-card-3" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-dark text-lg">#ORD-2024-003</h3>
+                        <p class="text-sm text-gray-500">1 hour ago</p>
+                    </div>
+                    <span class="bg-success/10 text-success px-3 py-1 rounded-full text-xs font-medium">Delivered</span>
+                </div>
+
+                <div class="space-y-3 mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-store text-secondary text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">Subway Central</p>
+                            <p class="text-sm text-gray-500">555 Center Ave</p>
+                        </div>
+                        <span class="text-xs text-gray-400">1.0 km</span>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-user text-success text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-dark">Mike Johnson</p>
+                            <p class="text-sm text-gray-500">987 Elm Street</p>
+                        </div>
+                        <span class="text-xs text-gray-400">1.5 km</span>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-3">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fa-solid fa-shopping-bag text-gray-600 text-sm"></i>
+                            <span class="font-medium text-dark text-sm">Order Items</span>
+                        </div>
+                        <p class="text-sm text-gray-600">1x Turkey Sub, 1x Chips, 1x Cookie</p>
+                        <p class="text-sm font-semibold text-dark mt-1">Total: $12.75</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed">
+                        <i class="fa-solid fa-hand text-sm"></i>
+                        <span>Picked Up</span>
+                    </button>
+                    <button class="bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed">
+                        <i class="fa-solid fa-check text-sm"></i>
+                        <span>Delivered</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3">
+    <div class="grid grid-cols-4 gap-1">
+        <button 
+    onclick="window.location.href='index.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 bg-primary/10 text-primary rounded-xl">
+    <i class="fa-solid fa-home text-lg"></i>
+    <span class="text-xs font-medium">Dashboard</span>
+  </button>
+
+  <!-- Map -->
+  <button 
+    onclick="window.location.href='map.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-map text-lg"></i>
+    <span class="text-xs">Map</span>
+  </button>
+
+  <!-- Earnings -->
+  <button 
+    onclick="window.location.href='history.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-chart-line text-lg"></i>
+    <span class="text-xs">Earnings</span>
+  </button>
+
+  <!-- Profile -->
+  <button 
+    onclick="window.location.href='profile.html'" 
+    class="flex flex-col items-center space-y-1 py-2 px-3 text-gray-400 hover:text-primary transition">
+    <i class="fa-solid fa-user text-lg"></i>
+    <span class="text-xs">Profile</span>
+  </button>
+    </div>
+</nav>
+
+<script>
+    function updateOrderStatus(orderId, status) {
+        const orderCard = document.getElementById(`order-card-${orderId}`);
+        const statusBadge = orderCard.querySelector('span');
+        const buttons = orderCard.querySelectorAll('button');
+        
+        if (status === 'picked-up') {
+            statusBadge.className = 'bg-blue-100 text-secondary px-3 py-1 rounded-full text-xs font-medium';
+            statusBadge.textContent = 'Picked Up';
+            
+            buttons[0].className = 'bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed';
+            buttons[1].className = 'bg-success text-white font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 hover:bg-green-600 transition-colors';
+            buttons[1].disabled = false;
+        } else if (status === 'delivered') {
+            statusBadge.className = 'bg-success/10 text-success px-3 py-1 rounded-full text-xs font-medium';
+            statusBadge.textContent = 'Delivered';
+            
+            buttons[0].className = 'bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed';
+            buttons[1].className = 'bg-gray-100 text-gray-400 font-semibold py-3 rounded-xl flex items-center justify-center space-x-2 cursor-not-allowed';
+            buttons[0].disabled = true;
+            buttons[1].disabled = true;
+        }
+        
+        console.log(`DeliveryService would update order ${orderId} status to ${status}`);
+    }
+
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('button')) {
+            const button = e.target.closest('button');
+            const orderCard = button.closest('[id^="order-card-"]');
+            
+            if (!orderCard) return;
+            
+            const orderId = orderCard.id.split('-')[2];
+            
+            if (button.textContent.includes('Pick Up') && !button.disabled) {
+                updateOrderStatus(orderId, 'picked-up');
+            } else if (button.textContent.includes('Mark Delivered') && !button.disabled) {
+                updateOrderStatus(orderId, 'delivered');
+            }
+        }
+    });
+
+    setInterval(() => {
+        const refreshButton = document.querySelector('[class*="fa-refresh"]');
+        if (refreshButton) {
+            refreshButton.classList.add('animate-spin');
+            setTimeout(() => {
+                refreshButton.classList.remove('animate-spin');
+            }, 1000);
+        }
+    }, 30000);
+</script>
+
+
+  <script>
+    (function() {
+      function blockEvent(e) {
+        if (!e) return false;
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        if (typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+        return false;
+      }
+
+      // Block all anchor navigations (including http(s), mailto, tel, hash, fragments)
+      document.addEventListener('click', function(e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        return blockEvent(e);
+      }, true);
+
+      // Block form submissions
+      document.addEventListener('submit', function(e) {
+        return blockEvent(e);
+      }, true);
+
+      // Neutralize programmatic navigation attempts
+      try { window.open = function() { return null }; } catch (_) {}
+      try {
+        var noop = function(){};
+        history.pushState = noop;
+        history.replaceState = noop;
+      } catch (_) {}
+      try {
+        if (window.location) {
+          window.location.assign = function(){};
+          window.location.replace = function(){};
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

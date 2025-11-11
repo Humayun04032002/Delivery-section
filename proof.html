@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Proof</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#004E89',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        dark: '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body {
+            /* Full height setup for mobile view */
+            height: 100vh;
+            overflow: hidden;
+        }
+        #camera-main {
+            height: calc(100% - 62px); /* Subtract header height for full screen effect */
+        }
+    </style>
+</head>
+<body class="font-sans bg-dark">
+
+<header id="header" class="bg-dark/80 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
+    <div class="px-4 py-3">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button 
+  id="back-btn" 
+  onclick="window.location.href='index.html'" 
+  class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm hover:bg-white/20 transition">
+  <i class="fa-solid fa-arrow-left text-white"></i>
+</button>
+
+                <div>
+                    <h1 class="font-bold text-white text-lg">Delivery Proof</h1>
+                    <p class="text-xs text-white/70">Order #12345</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button id="flash-btn" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                    <i class="fa-solid fa-bolt text-white"></i>
+                </button>
+                <button id="flip-btn" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                    <i class="fa-solid fa-rotate text-white"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="camera-main" class="relative h-full">
+    
+    <section id="camera-section" class="relative h-full">
+        <video id="camera-video" class="w-full h-full object-cover" autoplay playsinline></video>
+        
+        <div id="camera-overlay" class="absolute inset-0 pointer-events-none">
+            <div class="absolute inset-x-4 top-1/2 transform -translate-y-1/2">
+                <div class="border-2 border-white/50 rounded-2xl h-80 relative">
+                    <div class="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-white"></div>
+                    <div class="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-white"></div>
+                    <div class="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-white"></div>
+                    <div class="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-white"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="camera-instructions" class="absolute top-4 left-0 right-0 px-4 pointer-events-none">
+            <div class="bg-black/50 backdrop-blur-sm rounded-2xl p-4 text-center">
+                <h3 class="text-white font-semibold text-lg mb-2">Take Delivery Proof</h3>
+                <p class="text-white/80 text-sm">Position the delivered item within the frame and capture a clear photo</p>
+            </div>
+        </div>
+        
+        <div id="camera-controls" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+            <div class="flex items-center justify-center space-x-8">
+                <button id="gallery-btn" class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                    <i class="fa-solid fa-images text-white text-lg"></i>
+                </button>
+                
+                <button id="capture-btn" class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl relative transition-transform duration-150 ease-out">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-camera text-white text-2xl"></i>
+                    </div>
+                </button>
+                
+                <button id="retake-btn" class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center backdrop-blur-sm opacity-50" disabled>
+                    <i class="fa-solid fa-redo text-white text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="preview-section" class="absolute inset-0 bg-dark hidden">
+        <div class="flex flex-col h-full">
+            <div id="preview-header" class="bg-dark/80 backdrop-blur-md border-b border-white/10 p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <button id="preview-back-btn" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-arrow-left text-white"></i>
+                        </button>
+                        <div>
+                            <h2 class="font-bold text-white text-lg">Photo Preview</h2>
+                            <p class="text-xs text-white/70">Review and confirm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="preview-image-container" class="flex-1 p-4 overflow-auto">
+                <canvas id="snapshot-canvas" class="w-full h-full object-contain rounded-2xl bg-gray-800"></canvas>
+            </div>
+            
+            <div id="preview-actions" class="p-6 space-y-4 flex-shrink-0">
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <i class="fa-solid fa-info-circle text-primary"></i>
+                        <h3 class="font-semibold text-white">Delivery Details</h3>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Order ID:</span>
+                            <span class="text-white font-medium">#12345</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Customer:</span>
+                            <span class="text-white font-medium">Sarah Johnson</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Time:</span>
+                            <span class="text-white font-medium" id="capture-time">--/--/--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="retake-photo-btn" class="flex-1 bg-white/20 text-white font-semibold py-4 rounded-xl backdrop-blur-sm border border-white/30 transition-colors">
+                        <i class="fa-solid fa-camera mr-2"></i>
+                        Retake Photo
+                    </button>
+                    <button id="confirm-delivery-btn" class="flex-1 bg-primary text-white font-semibold py-4 rounded-xl shadow-lg hover:bg-primary/90 transition-colors">
+                        <i class="fa-solid fa-check mr-2"></i>
+                        Confirm Delivery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="success-section" class="absolute inset-0 bg-dark hidden">
+        <div class="flex flex-col h-full justify-center items-center p-6 text-center">
+            
+            <div class="w-24 h-24 bg-success rounded-full flex items-center justify-center mb-6 animate-pulse">
+                <i class="fa-solid fa-check text-white text-3xl"></i>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-white mb-3">Delivery Completed!</h2>
+            <p class="text-white/80 text-lg mb-2">Order #12345</p>
+            <p class="text-white/60 mb-8">Photo saved successfully</p>
+            
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 w-full max-w-sm mb-8">
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-white/70">Delivery Fee:</span>
+                        <span class="text-white font-semibold text-lg">৳120</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white/70">Tip:</span>
+                        <span class="text-success font-semibold text-lg">৳30</span>
+                    </div>
+                    <div class="border-t border-white/20 pt-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-white font-semibold">Total Earned:</span>
+                            <span class="text-primary font-bold text-xl">৳150</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="back-to-dashboard-btn" class="w-full max-w-sm bg-primary text-white font-semibold py-4 rounded-xl shadow-lg hover:bg-primary/90 transition-colors">
+                <i class="fa-solid fa-home mr-2"></i>
+                Back to Dashboard
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let mediaStream = null;
+    let capturedImageData = null;
+    let isFlashOn = false;
+    let currentCamera = 'environment'; // 'environment' (rear) or 'user' (front)
+    
+    // DOM Elements
+    const video = document.getElementById('camera-video');
+    const canvas = document.getElementById('snapshot-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    const cameraSection = document.getElementById('camera-section');
+    const previewSection = document.getElementById('preview-section');
+    const successSection = document.getElementById('success-section');
+    
+    const backBtn = document.getElementById('back-btn');
+    const flashBtn = document.getElementById('flash-btn');
+    const flipBtn = document.getElementById('flip-btn');
+    const captureBtn = document.getElementById('capture-btn');
+    const galleryBtn = document.getElementById('gallery-btn');
+    
+    const previewBackBtn = document.getElementById('preview-back-btn');
+    const retakePhotoBtn = document.getElementById('retake-photo-btn');
+    const confirmDeliveryBtn = document.getElementById('confirm-delivery-btn');
+    const backToDashboardBtn = document.getElementById('back-to-dashboard-btn');
+    
+    /**
+     * Initializes the camera stream based on the currentCamera setting.
+     */
+    async function initCamera() {
+        // Stop any existing stream before starting a new one
+        stopCamera(); 
+        
+        try {
+            const constraints = {
+                video: {
+                    facingMode: currentCamera,
+                    width: { ideal: 1280 },
+                    height: { ideal: 720 }
+                }
+            };
+            
+            mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+            video.srcObject = mediaStream;
+            
+            // Set canvas size once video metadata is loaded
+            video.addEventListener('loadedmetadata', () => {
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+            }, { once: true });
+
+            // Check for torch capability and update flash button state on stream load
+            checkTorchCapability();
+            
+        } catch (err) {
+            console.error('Error accessing camera:', err);
+            alert('Camera access denied or device not supported.');
+        }
+    }
+    
+    /**
+     * Stops all active camera tracks.
+     */
+    function stopCamera() {
+        if (mediaStream) {
+            mediaStream.getTracks().forEach(track => {
+                // Turn off torch/flash before stopping track
+                if (track.getCapabilities().torch) {
+                    track.applyConstraints({ advanced: [{ torch: false }] });
+                }
+                track.stop();
+            });
+            mediaStream = null;
+            // Reset flash button state
+            isFlashOn = false;
+            flashBtn.classList.remove('bg-yellow-500');
+            flashBtn.classList.add('bg-white/10');
+        }
+    }
+    
+    /**
+     * Captures a photo from the video stream and displays the preview.
+     */
+    function capturePhoto() {
+        if (!video.videoWidth || !video.videoHeight) return;
+        
+        // Ensure canvas dimensions match video frame
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Draw the current video frame onto the canvas
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Get the image data for later use (simulated save)
+        capturedImageData = canvas.toDataURL('image/jpeg', 0.8);
+        
+        // Set capture time in the preview section
+        const now = new Date();
+        document.getElementById('capture-time').textContent = now.toLocaleString();
+        
+        // Transition to the preview screen
+        showPreview();
+    }
+    
+    /**
+     * Toggles the flash/torch for the camera track.
+     */
+    async function toggleFlash() {
+        if (!mediaStream) return;
+        
+        try {
+            const videoTrack = mediaStream.getVideoTracks()[0];
+            const capabilities = videoTrack.getCapabilities();
+            
+            if (capabilities.torch) {
+                isFlashOn = !isFlashOn;
+                await videoTrack.applyConstraints({
+                    advanced: [{ torch: isFlashOn }]
+                });
+                
+                // Update button appearance
+                flashBtn.classList.toggle('bg-yellow-500', isFlashOn);
+                flashBtn.classList.toggle('bg-white/10', !isFlashOn);
+                flashBtn.querySelector('i').classList.toggle('text-dark', isFlashOn);
+                flashBtn.querySelector('i').classList.toggle('text-white', !isFlashOn);
+            } else {
+                 console.log('Torch is not supported on this device/camera.');
+            }
+        } catch (err) {
+            console.error('Failed to toggle flash:', err);
+        }
+    }
+
+    /**
+     * Checks if torch is available and enables/disables the flash button.
+     */
+     function checkTorchCapability() {
+        if (!mediaStream) return;
+        const videoTrack = mediaStream.getVideoTracks()[0];
+        const capabilities = videoTrack.getCapabilities();
+        
+        if (capabilities.torch) {
+            flashBtn.disabled = false;
+            flashBtn.classList.remove('opacity-50');
+        } else {
+            flashBtn.disabled = true;
+            flashBtn.classList.add('opacity-50');
+        }
+    }
+    
+    /**
+     * Flips between the front ('user') and rear ('environment') cameras.
+     */
+    async function flipCamera() {
+        currentCamera = currentCamera === 'environment' ? 'user' : 'environment';
+        await initCamera(); // Re-initializes the camera with new facing mode
+    }
+    
+    /**
+     * Transitions from Camera to Preview screen.
+     */
+    function showPreview() {
+        cameraSection.classList.add('hidden');
+        previewSection.classList.remove('hidden');
+        stopCamera(); // Stop camera to save battery while viewing preview
+    }
+    
+    /**
+     * Transitions from Preview back to Camera screen.
+     */
+    function showCamera() {
+        previewSection.classList.add('hidden');
+        cameraSection.classList.remove('hidden');
+        initCamera(); // Restart camera
+    }
+    
+    /**
+     * Transitions from Preview to Success screen (Simulated save).
+     */
+    function showSuccess() {
+        previewSection.classList.add('hidden');
+        successSection.classList.remove('hidden');
+        
+        // Simulate saving/uploading photo (client-side only)
+        console.log('Simulated upload: Photo saved successfully for Order #12345');
+        
+        // Add haptic feedback
+        if (navigator.vibrate) {
+            navigator.vibrate([200, 100, 200]);
+        }
+    }
+    
+    // --- Event Listeners ---
+    
+    // Back to previous screen (simulated)
+    backBtn.addEventListener('click', () => {
+        stopCamera();
+        alert('Navigating back to previous screen...');
+    });
+    
+    // Flash Toggle
+    flashBtn.addEventListener('click', toggleFlash);
+    
+    // Flip Camera
+    flipBtn.addEventListener('click', flipCamera);
+    
+    // Capture Photo
+    captureBtn.addEventListener('click', () => {
+        // Visual feedback for click
+        captureBtn.classList.add('scale-95');
+        setTimeout(() => captureBtn.classList.remove('scale-95'), 150);
+        capturePhoto();
+    });
+    
+    // Gallery (Simulated)
+    galleryBtn.addEventListener('click', () => {
+        alert('Opening device gallery for manual upload (simulated)');
+    });
+    
+    // Preview: Back to Camera
+    previewBackBtn.addEventListener('click', showCamera);
+    retakePhotoBtn.addEventListener('click', showCamera);
+    
+    // Preview: Confirm Delivery (Simulated network call)
+    confirmDeliveryBtn.addEventListener('click', () => {
+        const originalText = confirmDeliveryBtn.innerHTML;
+        // Show loading state
+        confirmDeliveryBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Saving...';
+        confirmDeliveryBtn.disabled = true;
+        
+        // Simulate a 2-second save/upload time
+        setTimeout(() => {
+            showSuccess();
+            // Reset button state (in case user hits back from success screen, although not implemented)
+            confirmDeliveryBtn.innerHTML = originalText;
+            confirmDeliveryBtn.disabled = false;
+        }, 2000);
+    });
+    
+    // Success: Back to Dashboard (Simulated navigation)
+    backToDashboardBtn.addEventListener('click', () => {
+        alert('Navigating to Dashboard...');
+    });
+    
+    // Handle page visibility change (Good practice for mobile apps)
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopCamera();
+        } else if (!cameraSection.classList.contains('hidden')) {
+            initCamera();
+        }
+    });
+    
+    // --- Initialization ---
+    initCamera();
+    
+    // --- Cleanup ---
+    window.addEventListener('beforeunload', stopCamera);
+});
+</script>
+</body>
+</html>
